@@ -21,7 +21,7 @@
 | 默认参数 / 连通测试 | MOSS 设置 | `moss_settings` |
 | 本地资产索引与批量清理 | 资产浏览（搜索、筛选、多选、批量删除） | `moss_assets_list`, `moss_assets_remove` |
 
-默认使用官方 `https://api.mosi.cn`，接口契约依据 [MOSS API 文档](https://platform.moss.cn/docs)。图片、语音、转写和视觉模型使用 MOSS 文档公开的固定快照模型。
+默认使用官方 `https://api.mosi.cn`，接口契约依据 [MOSS API 文档](https://platform.moss.cn/docs)。默认模型使用稳定 ID；设置页提供文档列出的稳定 ID 和固定快照 ID，模型列表应与官方目录同步。
 
 ## 安装
 
@@ -63,14 +63,14 @@ pnpm install --ignore-scripts
 pnpm run check
 pnpm test
 pnpm pack
-dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.5.tgz
+dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.6.tgz
 ```
 
 ### 安装打包文件
 
 ```bash
 pnpm pack
-dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.5.tgz
+dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.6.tgz
 ```
 
 在 Windows 上通过命令行安装前，先完全退出 DSH。请安装 `pnpm pack` 生成的 `.tgz`，避免将带有 `node_modules` 的开发目录复制到插件目录。非桌面版请将 `--profile desktop` 换成对应的 profile 名称。
@@ -188,14 +188,14 @@ pnpm install --ignore-scripts
 pnpm run check
 pnpm test
 pnpm pack
-dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.5.tgz
+dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.6.tgz
 ```
 
 ### Install a packed archive
 
 ```bash
 pnpm pack
-dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.5.tgz
+dsh plugin --profile desktop add ./dsh-moss-multimodal-1.0.6.tgz
 ```
 
 On Windows, fully quit DSH before installing through the CLI. Install the `.tgz` produced by `pnpm pack` instead of copying a development directory containing `node_modules`. For other surfaces, replace `--profile desktop` with the appropriate profile name.

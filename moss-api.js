@@ -5,7 +5,7 @@ export const MODEL_IDS = Object.freeze({
     voice: Object.freeze(['moss-voice-generator-1.0', 'moss-voice-generator-1.0-2026-07-22']),
     dialogue: Object.freeze(['moss-ttsd-1.0', 'moss-ttsd-1.0-2026-03-20']),
     vl: Object.freeze(['moss-vl-1.0', 'moss-vl-1.0-2026-07-08']),
-    transcription: Object.freeze(['moss-transcribe-1.0', 'moss-transcribe-diarize-pro']),
+    transcription: Object.freeze(['moss-transcribe-1.0', 'moss-transcribe-1.0-2026-07-22', 'moss-transcribe-diarize-pro', 'moss-transcribe-diarize-pro-2026-07-03']),
 })
 const AUDIO_FORMATS = ['mp3', 'wav', 'pcm', 'flac', 'aac', 'opus']
 const LANGUAGES = ['Chinese', 'Cantonese', 'English', 'Arabic', 'Czech', 'Danish', 'Dutch', 'Finnish', 'French', 'German', 'Greek', 'Hebrew', 'Hindi', 'Hungarian', 'Italian', 'Japanese', 'Korean', 'Macedonian', 'Malay', 'Persian', 'Polish', 'Portuguese', 'Romanian', 'Russian', 'Spanish', 'Swahili', 'Swedish', 'Tagalog', 'Thai', 'Turkish', 'Vietnamese']
@@ -213,7 +213,7 @@ export function validateTranscription(input, options = {}) {
     const body = { model: model(input, options, 'transcriptionModel', 'transcription', 'moss-transcribe-1.0') }
     const source = sources[0]
     body[source] = source === 'file_id' ? text(input[source], source) : publicUrl(input[source], source)
-    const pro = body.model === 'moss-transcribe-diarize-pro'
+    const pro = body.model === 'moss-transcribe-diarize-pro' || body.model.startsWith('moss-transcribe-diarize-pro-')
     if (has(input, 'diarize')) {
         body.diarize = bool(input.diarize, 'diarize')
         if (body.diarize && !pro) fail('diarize', 'requires moss-transcribe-diarize-pro')

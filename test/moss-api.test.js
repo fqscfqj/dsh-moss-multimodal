@@ -12,6 +12,8 @@ const rejects = (fn) => assert.throws(fn, (error) => error.code === 'invalid_inp
 test('model catalogs expose exact public model IDs and immutable lists', () => {
     assert.deepEqual(Object.keys(MODEL_IDS), ['image', 'speech', 'voice', 'dialogue', 'vl', 'transcription'])
     assert.equal(MODEL_IDS.transcription.includes('moss-transcribe-1.0'), true)
+    assert.equal(MODEL_IDS.transcription.includes('moss-transcribe-1.0-2026-07-22'), true)
+    assert.equal(MODEL_IDS.transcription.includes('moss-transcribe-diarize-pro-2026-07-03'), true)
     assert.throws(() => MODEL_IDS.image.push('unknown'))
 })
 
@@ -82,7 +84,10 @@ test('transcription validates source, diarization, hotwords and stream formats',
     assert.equal(validateTranscription(transcription).response_format, 'json')
     assert.equal(validateTranscription({ file_id: 'file-1', async: true }).async, true)
     const pro = { file_id: 'file-1', model: 'moss-transcribe-diarize-pro' }
+    const snapshot = { file_id: 'file-1', model: 'moss-transcribe-diarize-pro-2026-07-03' }
     assert.deepEqual(validateTranscription({ ...pro, keyterms: ['MOSS'], diarize: true }).keyterms, ['MOSS'])
+    assert.equal(validateTranscription({ ...snapshot, diarize: true }).diarize, true)
+    assert.equal(validateTranscription({ ...snapshot, response_format: 'diarized_json' }).response_format, 'diarized_json')
     assert.equal(validateTranscription({ ...pro, stream: true }).response_format, 'verbose_json')
     assert.equal(validateTranscription({ ...pro, response_format: 'diarized_json' }).response_format, 'diarized_json')
     for (const change of [{ file_id: 'f' }, { audio_data: 'YQ==' }, { diarize: true }, { keyterms: ['MOSS'] }, { stream: true }, { response_format: 'verbose_json' }, { response_format: 'diarized_json' }, { keyterms: ['x'.repeat(31)] }, { keyterms: [1] }, { keyterms: 'MOSS' }]) rejects(() => validateTranscription({ ...transcription, ...change }))
